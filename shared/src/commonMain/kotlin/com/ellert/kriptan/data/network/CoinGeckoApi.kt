@@ -13,7 +13,7 @@ class CoinGeckoApi(private val client: HttpClient) {
     suspend fun getMarkets(page: Int, perPage: Int): List<CoinMarketDto> =
         client.get("coins/markets") {
             parameter("vs_currency", CURRENCY)
-            parameter("order", "market_cap_desc")
+            parameter("order", MARKET_CAP_DESC)
             parameter("page", page)
             parameter("per_page", perPage)
         }.body()
@@ -27,6 +27,7 @@ class CoinGeckoApi(private val client: HttpClient) {
         }.body()
 
     companion object {
+        private const val MARKET_CAP_DESC = "market_cap_desc"
         const val CURRENCY = "usd"
     }
 }
