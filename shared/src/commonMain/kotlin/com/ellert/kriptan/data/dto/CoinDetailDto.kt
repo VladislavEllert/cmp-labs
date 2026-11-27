@@ -3,7 +3,6 @@ package com.ellert.kriptan.data.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-// GET coins/{id}. Prices come as maps keyed by currency: {"usd": 75977, ...}.
 @Serializable
 data class CoinDetailDto(
     val id: String,
@@ -12,7 +11,7 @@ data class CoinDetailDto(
     val image: ImageDto,
     @SerialName("market_cap_rank")
     val marketCapRank: Int? = null,
-    val description: Map<String, String> = emptyMap(),
+    val description: DescriptionDto = DescriptionDto(),
     @SerialName("market_data")
     val marketData: MarketDataDto,
     @SerialName("last_updated")
@@ -25,15 +24,15 @@ data class ImageDto(val large: String)
 @Serializable
 data class MarketDataDto(
     @SerialName("current_price")
-    val currentPrice: Map<String, Double>,
+    val currentPrice: UsdAmountDto,
     @SerialName("market_cap")
-    val marketCap: Map<String, Double>,
+    val marketCap: UsdAmountDto,
     @SerialName("total_volume")
-    val totalVolume: Map<String, Double>,
+    val totalVolume: UsdAmountDto,
     @SerialName("high_24h")
-    val high24h: Map<String, Double> = emptyMap(),
+    val high24h: UsdAmountDto = UsdAmountDto(),
     @SerialName("low_24h")
-    val low24h: Map<String, Double> = emptyMap(),
+    val low24h: UsdAmountDto = UsdAmountDto(),
     @SerialName("price_change_percentage_24h")
     val priceChangePercentage24h: Double? = null,
     @SerialName("circulating_supply")
@@ -42,7 +41,16 @@ data class MarketDataDto(
     val totalSupply: Double? = null,
     @SerialName("max_supply")
     val maxSupply: Double? = null,
-    val ath: Map<String, Double> = emptyMap(),
+    val ath: UsdAmountDto = UsdAmountDto(),
     @SerialName("ath_date")
-    val athDate: Map<String, String> = emptyMap(),
+    val athDate: UsdDateDto = UsdDateDto(),
 )
+
+@Serializable
+data class UsdAmountDto(val usd: Double? = null)
+
+@Serializable
+data class UsdDateDto(val usd: String? = null)
+
+@Serializable
+data class DescriptionDto(val en: String? = null)
