@@ -26,7 +26,6 @@ fun AppNavigation(
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
 ) {
-    val listViewModel = viewModel { CoinListViewModel(repository) }
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
@@ -46,6 +45,7 @@ fun AppNavigation(
         },
         entryProvider = entryProvider {
             entry<Route.CoinList> {
+                val listViewModel = viewModel { CoinListViewModel(repository) }
                 val state by listViewModel.state.collectAsStateWithLifecycle()
                 CoinListScreen(
                     state = state,
