@@ -56,7 +56,11 @@ import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CoinDetailScreen(state: CoinDetailState, onBack: () -> Unit, onRetry: () -> Unit) {
+fun CoinDetailScreen(
+    state: CoinDetailState,
+    onBack: () -> Unit,
+    onRetry: () -> Unit,
+) {
     Scaffold(
         topBar = {
             TopAppBar(

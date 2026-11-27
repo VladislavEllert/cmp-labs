@@ -23,7 +23,11 @@ import org.jetbrains.compose.resources.stringResource
 
 // No retry for "not found": asking again will not make the coin appear.
 @Composable
-fun LoadErrorView(error: LoadError, onRetry: () -> Unit, modifier: Modifier = Modifier) {
+fun LoadErrorView(
+    error: LoadError,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val message = when (error) {
         is LoadError.NoConnection -> stringResource(Res.string.error_no_connection)
         is LoadError.Timeout -> stringResource(Res.string.error_timeout)

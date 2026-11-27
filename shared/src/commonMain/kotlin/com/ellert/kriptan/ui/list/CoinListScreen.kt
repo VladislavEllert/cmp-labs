@@ -102,7 +102,11 @@ fun CoinListScreen(
 }
 
 @Composable
-private fun CoinList(state: CoinListState.Success, onCoinClick: (String) -> Unit, onLoadMore: () -> Unit) {
+private fun CoinList(
+    state: CoinListState.Success,
+    onCoinClick: (String) -> Unit,
+    onLoadMore: () -> Unit,
+) {
     val listState = rememberLazyListState()
     // The list only reports that the end is near; the ViewModel decides which page to load.
     val isNearEnd by remember {
