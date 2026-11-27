@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ellert.kriptan.domain.CoinRepository
 import com.ellert.kriptan.domain.LoadError
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,8 +29,12 @@ class CoinDetailViewModel(
         viewModelScope.launch {
             _state.value = try {
                 CoinDetailState.Success(repository.getCoinDetail(coinId))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: LoadError) {
                 CoinDetailState.Error(e)
+            } catch (e: Exception) {
+                CoinDetailState.Error(LoadError.Unknown())
             }
         }
     }

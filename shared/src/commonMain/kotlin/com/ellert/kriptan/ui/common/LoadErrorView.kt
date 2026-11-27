@@ -18,6 +18,7 @@ import kriptan.shared.generated.resources.error_no_connection
 import kriptan.shared.generated.resources.error_server
 import kriptan.shared.generated.resources.error_timeout
 import kriptan.shared.generated.resources.error_too_many_requests
+import kriptan.shared.generated.resources.error_unknown
 import kriptan.shared.generated.resources.retry
 import org.jetbrains.compose.resources.stringResource
 
@@ -35,6 +36,7 @@ fun LoadErrorView(
         is LoadError.TooManyRequests -> stringResource(Res.string.error_too_many_requests)
         is LoadError.Server -> stringResource(Res.string.error_server, error.code.toString())
         is LoadError.BadResponse -> stringResource(Res.string.error_bad_response)
+        is LoadError.Unknown -> stringResource(Res.string.error_unknown)
     }
     Column(
         modifier = modifier.padding(Dimens.SpacingLarge),

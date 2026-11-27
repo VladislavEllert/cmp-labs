@@ -28,4 +28,5 @@
     <string name="error_server">Server error (%1$s).</string>
     <string name="error_bad_response">The server sent data in an unexpected format.</string>
     <string name="section_about">About</string>
+    <string name="error_unknown">Something went wrong. Try again.</string>
 </resources>

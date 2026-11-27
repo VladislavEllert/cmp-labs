@@ -10,4 +10,5 @@ sealed class LoadError : Exception() {
     class TooManyRequests : LoadError()
     class Server(val code: Int) : LoadError()
     class BadResponse : LoadError()
+    class Unknown : LoadError()
 }

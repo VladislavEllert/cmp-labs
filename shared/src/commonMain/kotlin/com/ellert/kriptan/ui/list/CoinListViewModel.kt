@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.ellert.kriptan.domain.Coin
 import com.ellert.kriptan.domain.CoinRepository
 import com.ellert.kriptan.domain.LoadError
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,8 +41,12 @@ class CoinListViewModel(private val repository: CoinRepository) : ViewModel() {
                 updateSuccess { it.copy(isLoadingMore = true, loadMoreError = null) }
                 paginator.loadNext()
                 updateSuccess { it.copy(foundCoins = filter(), isLoadingMore = false) }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: LoadError) {
                 updateSuccess { it.copy(isLoadingMore = false, loadMoreError = e) }
+            } catch (e: Exception) {
+                updateSuccess { it.copy(isLoadingMore = false, loadMoreError = LoadError.Unknown()) }
             } finally {
                 loadingMore = false
             }
@@ -54,8 +59,12 @@ class CoinListViewModel(private val repository: CoinRepository) : ViewModel() {
             try {
                 paginator.loadNext()
                 _state.value = CoinListState.Success(searchQuery = searchQuery, foundCoins = filter())
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: LoadError) {
                 _state.value = CoinListState.Error(e)
+            } catch (e: Exception) {
+                _state.value = CoinListState.Error(LoadError.Unknown())
             }
         }
     }
