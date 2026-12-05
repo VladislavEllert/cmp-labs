@@ -29,4 +29,9 @@
     <string name="error_bad_response">Сервер прислал данные в неожиданном формате.</string>
     <string name="section_about">О монете</string>
     <string name="error_unknown">Что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="favorites">Избранное</string>
+    <string name="open_favorites">Открыть избранное</string>
+    <string name="favorites_empty">Пока нет избранных монет. Откройте монету и нажмите на звезду.</string>
+    <string name="add_to_favorites">Добавить в избранное</string>
+    <string name="remove_from_favorites">Удалить из избранного</string>
 </resources>
