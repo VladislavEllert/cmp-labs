@@ -35,16 +35,20 @@ import com.ellert.kriptan.ui.format.formatDateTime
 import com.ellert.kriptan.ui.format.formatPrice
 import com.ellert.kriptan.ui.theme.Dimens
 import kriptan.shared.generated.resources.Res
+import kriptan.shared.generated.resources.add_to_favorites
 import kriptan.shared.generated.resources.all_time_high
 import kriptan.shared.generated.resources.back
 import kriptan.shared.generated.resources.circulating_supply
 import kriptan.shared.generated.resources.high_24h
 import kriptan.shared.generated.resources.ic_arrow_back
+import kriptan.shared.generated.resources.ic_star
+import kriptan.shared.generated.resources.ic_star_border
 import kriptan.shared.generated.resources.last_updated
 import kriptan.shared.generated.resources.low_24h
 import kriptan.shared.generated.resources.market_cap
 import kriptan.shared.generated.resources.max_supply
 import kriptan.shared.generated.resources.rank
+import kriptan.shared.generated.resources.remove_from_favorites
 import kriptan.shared.generated.resources.section_about
 import kriptan.shared.generated.resources.section_market
 import kriptan.shared.generated.resources.section_supply
@@ -58,6 +62,8 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun CoinDetailScreen(
     state: CoinDetailState,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
     onBack: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -71,6 +77,20 @@ fun CoinDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(painterResource(Res.drawable.ic_arrow_back), stringResource(Res.string.back))
+                    }
+                },
+                actions = {
+                    if (state is CoinDetailState.Success) {
+                        IconButton(onClick = onToggleFavorite) {
+                            Icon(
+                                painter = painterResource(
+                                    if (isFavorite) Res.drawable.ic_star else Res.drawable.ic_star_border
+                                ),
+                                contentDescription = stringResource(
+                                    if (isFavorite) Res.string.remove_from_favorites else Res.string.add_to_favorites
+                                ),
+                            )
+                        }
                     }
                 },
             )

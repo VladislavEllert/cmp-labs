@@ -1,6 +1,5 @@
 package com.ellert.kriptan.ui.list
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,12 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import com.ellert.kriptan.domain.Coin
-import com.ellert.kriptan.ui.common.ChangePill
-import com.ellert.kriptan.ui.common.CoinAvatar
+import com.ellert.kriptan.ui.common.CoinRow
 import com.ellert.kriptan.ui.common.LoadErrorView
-import com.ellert.kriptan.ui.format.formatCompact
-import com.ellert.kriptan.ui.format.formatPrice
 import com.ellert.kriptan.ui.theme.Dimens
 import kriptan.shared.generated.resources.Res
 import kriptan.shared.generated.resources.app_name
@@ -45,8 +40,10 @@ import kriptan.shared.generated.resources.header_coin
 import kriptan.shared.generated.resources.header_price
 import kriptan.shared.generated.resources.ic_dark_mode
 import kriptan.shared.generated.resources.ic_light_mode
+import kriptan.shared.generated.resources.ic_star
 import kriptan.shared.generated.resources.language_code
 import kriptan.shared.generated.resources.nothing_found
+import kriptan.shared.generated.resources.open_favorites
 import kriptan.shared.generated.resources.search_hint
 import kriptan.shared.generated.resources.toggle_theme
 import org.jetbrains.compose.resources.painterResource
@@ -61,6 +58,7 @@ fun CoinListScreen(
     onCoinClick: (String) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
+    onOpenFavorites: () -> Unit,
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
 ) {
@@ -69,6 +67,12 @@ fun CoinListScreen(
             TopAppBar(
                 title = { Text(stringResource(Res.string.app_name), fontWeight = FontWeight.Bold) },
                 actions = {
+                    IconButton(onClick = onOpenFavorites) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_star),
+                            contentDescription = stringResource(Res.string.open_favorites),
+                        )
+                    }
                     TextButton(onClick = onToggleLanguage) {
                         Text(stringResource(Res.string.language_code))
                     }
@@ -185,29 +189,5 @@ private fun ListHeader() {
             textAlign = TextAlign.End,
             modifier = Modifier.width(Dimens.ChangePillWidth),
         )
-    }
-}
-
-@Composable
-private fun CoinRow(coin: Coin, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = Dimens.SpacingLarge, vertical = Dimens.SpacingMedium),
-        horizontalArrangement = Arrangement.spacedBy(Dimens.SpacingMedium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        CoinAvatar(coin.symbol)
-        Column(modifier = Modifier.weight(1f)) {
-            Text(coin.symbol.uppercase(), fontWeight = FontWeight.Bold)
-            Text(
-                text = "${coin.name} | ${formatCompact(coin.totalVolume)}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Text(formatPrice(coin.currentPrice), fontWeight = FontWeight.Bold)
-        ChangePill(coin.priceChangePercentage24h, Modifier.width(Dimens.ChangePillWidth))
     }
 }

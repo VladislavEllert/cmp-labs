@@ -1,5 +1,9 @@
 package com.ellert.kriptan.domain
 
+import kotlinx.serialization.Serializable
+
+// Serializable because the favorites list keeps a copy of each coin for offline use.
+@Serializable
 data class Coin(
     val id: String,
     val symbol: String,
