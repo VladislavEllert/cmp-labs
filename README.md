@@ -5,13 +5,16 @@
 
 ## Предметная область
 
-Kriptan — каталог криптовалют. В нём два экрана:
+Kriptan — каталог криптовалют. В нём три экрана:
 
 - **Список монет** — по рыночной капитализации, страницами по 50: тикер, название, объём торгов,
   цена и изменение за 24 часа. Следующая страница подгружается при прокрутке. Есть поиск по
   названию или тикеру среди загруженных монет.
 - **Монета** — подробности: ранг, цена, капитализация, объём, максимум и минимум за 24 часа,
   исторический максимум, предложение (в обращении, всего, максимум), описание, время обновления.
+
+- **Избранное** — монеты, отмеченные звездой. Список хранится целиком и открывается без сети, кнопка в
+  шапке сохраняет его в CSV и показывает путь к файлу.
 
 Тему (тёмная/светлая) и язык интерфейса (русский/английский) можно переключить в шапке списка.
 Переводится интерфейс, данные каталога остаются как в источнике.
@@ -38,6 +41,20 @@ DTO) → `NetworkCoinRepository` (DTO → модель domain, ошибки → 
 Бесплатный CoinGecko пропускает 5–15 запросов в минуту; при превышении приложение показывает
 «Слишком много запросов» и кнопку «Повторить».
 
+## Хранение, файлы и раскладка
+
+| Таргет  | Настройки, кэш и избранное | Экспорт избранного |
+|---------|----------------------------|--------------------|
+| Android | `SharedPreferences` | `Documents` в папке приложения на общем хранилище |
+| iOS     | `NSUserDefaults` | `Documents` приложения |
+| Desktop | `~/.kriptan/storage.properties` | `~/Kriptan` |
+
+Хранилище (`KeyValueStore`) и запись файла (`FileExporter`) описаны в `data`, реализации — через
+`expect/actual`. Без сети показываются последние сохранённые ответы.
+
+От 840 dp список и монета стоят рядом, в более узком окне монета открывается отдельным экраном. Это
+делает сцена Navigation 3 — `ListDetailSceneStrategy`.
+
 ## Запуск
 
 Нужен JDK (подойдёт встроенный в Android Studio). Команды выполняются из корня проекта.
@@ -59,12 +76,13 @@ python3 tools/check-strings.py
 ```
 shared/src/commonMain/kotlin/com/ellert/kriptan/
   domain/   модели Coin, CoinDetail, ошибки LoadError, интерфейс CoinRepository
-  data/     network/ (HttpClient, CoinGeckoApi), dto/, mapper/, NetworkCoinRepository
-  ui/       экраны (list, detail) с ViewModel и состоянием, навигация, тема, формат чисел, смена языка
+  data/     network/ (HttpClient, CoinGeckoApi), dto/, mapper/, NetworkCoinRepository,
+            CachedCoinRepository, storage/ (хранилище), export/ (запись файла)
+  ui/       экраны (list, detail, favorites) с ViewModel и состоянием, навигация, тема, формат чисел, смена языка
   App.kt    корень: состояние приложения и связь слоёв
 shared/src/commonMain/composeResources/   строки (en, ru) и иконки
 androidApp/, desktopApp/, iosApp/         точки входа платформ
 ```
 
-Стек: Kotlin Multiplatform, Compose Multiplatform, Material 3, Navigation 3, Ktor, kotlinx.serialization,
+Стек: Kotlin Multiplatform, Compose Multiplatform, Material 3, Navigation 3, Material 3 Adaptive, Ktor, kotlinx.serialization,
 kotlinx.coroutines (StateFlow), BuildKonfig.
