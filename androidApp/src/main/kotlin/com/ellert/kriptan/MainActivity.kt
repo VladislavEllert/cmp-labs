@@ -4,7 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.ellert.kriptan.ui.storage.rememberKeyValueStore
+import com.ellert.kriptan.data.export.rememberFileExporter
+import com.ellert.kriptan.data.storage.rememberKeyValueStore
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -12,7 +13,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(storage = rememberKeyValueStore())
+            App(storage = rememberKeyValueStore(), fileExporter = rememberFileExporter())
         }
     }
 }

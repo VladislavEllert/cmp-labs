@@ -16,6 +16,7 @@ import androidx.compose.runtime.toMutableStateList
 import com.ellert.kriptan.data.CachedCoinRepository
 import com.ellert.kriptan.data.NetworkCoinRepository
 import com.ellert.kriptan.data.StoredFavoritesRepository
+import com.ellert.kriptan.data.export.FileExporter
 import com.ellert.kriptan.data.network.CoinGeckoApi
 import com.ellert.kriptan.data.network.createHttpClient
 import com.ellert.kriptan.data.storage.KeyValueStore
@@ -35,14 +36,16 @@ private val BackStackSaver = listSaver<SnapshotStateList<Route>, String>(
 )
 
 @Composable
-fun App(storage: KeyValueStore) {
+fun App(storage: KeyValueStore, fileExporter: FileExporter) {
     // One client for the whole app: its connection pool is reused by every request.
     val httpClient = remember { createHttpClient(BuildKonfig.COINGECKO_BASE_URL) }
     DisposableEffect(httpClient) { onDispose { httpClient.close() } }
     val repository = remember(storage) {
         CachedCoinRepository(NetworkCoinRepository(CoinGeckoApi(httpClient)), storage)
     }
-    val favoritesRepository = remember(storage) { StoredFavoritesRepository(storage) }
+    val favoritesRepository = remember(storage, fileExporter) {
+        StoredFavoritesRepository(storage, fileExporter)
+    }
     val backStack = rememberSaveable(saver = BackStackSaver) {
         mutableStateListOf<Route>(Route.CoinList)
     }

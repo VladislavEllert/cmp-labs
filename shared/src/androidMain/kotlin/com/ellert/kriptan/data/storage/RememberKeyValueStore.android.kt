@@ -1,10 +1,9 @@
-package com.ellert.kriptan.ui.storage
+package com.ellert.kriptan.data.storage
 
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import com.ellert.kriptan.data.storage.KeyValueStore
 
 @Composable
 actual fun rememberKeyValueStore(): KeyValueStore {

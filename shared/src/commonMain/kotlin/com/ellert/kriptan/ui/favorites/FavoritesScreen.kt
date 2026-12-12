@@ -10,9 +10,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -22,9 +27,13 @@ import com.ellert.kriptan.ui.common.CoinRow
 import com.ellert.kriptan.ui.theme.Dimens
 import kriptan.shared.generated.resources.Res
 import kriptan.shared.generated.resources.back
+import kriptan.shared.generated.resources.export_failed
+import kriptan.shared.generated.resources.export_favorites
+import kriptan.shared.generated.resources.export_saved
 import kriptan.shared.generated.resources.favorites
 import kriptan.shared.generated.resources.favorites_empty
 import kriptan.shared.generated.resources.ic_arrow_back
+import kriptan.shared.generated.resources.ic_download
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -32,9 +41,28 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun FavoritesScreen(
     favorites: List<Coin>,
+    exportResult: ExportResult?,
     onBack: () -> Unit,
     onCoinClick: (String) -> Unit,
+    onExport: () -> Unit,
+    onExportResultShown: () -> Unit,
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val exportMessage = when (exportResult) {
+        is ExportResult.Saved -> stringResource(Res.string.export_saved, exportResult.path)
+        ExportResult.Failed -> stringResource(Res.string.export_failed)
+        null -> null
+    }
+    LaunchedEffect(exportMessage) {
+        if (exportMessage != null) {
+            snackbarHostState.showSnackbar(
+                message = exportMessage,
+                withDismissAction = true,
+                duration = SnackbarDuration.Long,
+            )
+            onExportResultShown()
+        }
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -44,8 +72,14 @@ fun FavoritesScreen(
                         Icon(painterResource(Res.drawable.ic_arrow_back), stringResource(Res.string.back))
                     }
                 },
+                actions = {
+                    IconButton(onClick = onExport, enabled = favorites.isNotEmpty()) {
+                        Icon(painterResource(Res.drawable.ic_download), stringResource(Res.string.export_favorites))
+                    }
+                },
             )
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         if (favorites.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {

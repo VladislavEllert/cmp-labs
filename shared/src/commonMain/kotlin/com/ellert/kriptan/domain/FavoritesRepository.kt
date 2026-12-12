@@ -7,4 +7,7 @@ interface FavoritesRepository {
     val favorites: StateFlow<List<Coin>>
 
     fun toggle(coin: Coin)
+
+    // Saves the list as a CSV file and returns the path to it.
+    suspend fun export(): String
 }

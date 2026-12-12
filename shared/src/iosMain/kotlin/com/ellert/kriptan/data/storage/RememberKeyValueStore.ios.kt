@@ -1,8 +1,7 @@
-package com.ellert.kriptan.ui.storage
+package com.ellert.kriptan.data.storage
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import com.ellert.kriptan.data.storage.KeyValueStore
 import platform.Foundation.NSUserDefaults
 
 @Composable

@@ -34,4 +34,8 @@
     <string name="favorites_empty">Пока нет избранных монет. Откройте монету и нажмите на звезду.</string>
     <string name="add_to_favorites">Добавить в избранное</string>
     <string name="remove_from_favorites">Удалить из избранного</string>
+    <string name="select_coin">Выберите монету</string>
+    <string name="export_favorites">Сохранить избранное в файл</string>
+    <string name="export_saved">Сохранено: %1$s</string>
+    <string name="export_failed">Не удалось сохранить файл</string>
 </resources>
